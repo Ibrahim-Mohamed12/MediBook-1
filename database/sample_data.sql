@@ -6,8 +6,7 @@ INSERT INTO doctors (name, specialty, consultation_fee, room) VALUES
 ('Dr. Omar Nabil',  'Pediatrics',  300.00, 'B-202'),
 ('Dr. Laila Samir', 'Dentistry',   250.00, 'C-301');
 
--- 4 slots for every doctor (20 rows)
-
+-- 4 slots for every doctor (20 rows
 INSERT INTO slots (doctor_id, slot_date, start_time)
 SELECT d.doctor_id, t.slot_date, t.start_time
 FROM doctors d
