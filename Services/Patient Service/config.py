@@ -1,7 +1,7 @@
 import os
 
 # ===== Team parameters (brief, section 3) =====
-TEAM_NUMBER = 7                        # <-- put your team number T here
+TEAM_NUMBER = 1                        
 CLINIC_NAME = "MediBook-{}".format(TEAM_NUMBER)
 
 # ===== Service =====
