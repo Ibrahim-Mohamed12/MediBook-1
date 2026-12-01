@@ -15,7 +15,7 @@ SELECT '2026-12-27' AS slot_date, '10:00:00' AS start_time
 UNION ALL SELECT '2026-12-27', '10:30:00'
 UNION ALL SELECT '2026-12-28', '11:00:00'
 UNION ALL SELECT '2026-12-28', '11:30:00'
-);
+) AS t;
 
 INSERT INTO insurance_plans (plan_code, plan_name, coverage_percent, 
 max_coverage) VALUES
