@@ -30,12 +30,6 @@ def health():
     return jsonify(service=config.SERVICE_NAME, status="UP")
 
 
-@app.get("/api/billing/plans")
-def list_plans():
-    rows = query_all(PLAN_SELECT + " ORDER BY plan_code")
-    return jsonify([plan_json(row) for row in rows])
-
-
 @app.get("/api/billing/plans/<plan_code>")
 def get_plan(plan_code):
     rows = query_all(PLAN_SELECT + " WHERE plan_code = %s", (plan_code,))
@@ -60,4 +54,4 @@ def handle_http_error(exc):
 
 
 if __name__ == "__main__":
-    app.run(port=config.SERVICE_PORT)
+    app.run(host="0.0.0.0", port=config.SERVICE_PORT, debug=config.DEBUG)
