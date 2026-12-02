@@ -183,33 +183,33 @@ def increment_visits(patient_id):
 
 # ---------------------------------------------------------------- patient appointments
 
-@app.route("/api/patients/<int:patient_id>/appointments", methods=["GET"])
-def get_patient_appointments(patient_id):
-    """
-    Returns the patient profile + their appointment list by calling
-    the Appointment Service.
-    """
-    row = query_one(
-        "SELECT patient_id, name, email, phone, insurance_plan_code, "
-        "completed_visits, created_at FROM patients WHERE patient_id = %s",
-        (patient_id,),
-    )
-    if row is None:
-        return error(404, "NOT_FOUND", "Patient {} not found".format(patient_id))
+# @app.route("/api/patients/<int:patient_id>/appointments", methods=["GET"])
+# def get_patient_appointments(patient_id):
+#     """
+#     Returns the patient profile + their appointment list by calling
+#     the Appointment Service.
+#     """
+#     row = query_one(
+#         "SELECT patient_id, name, email, phone, insurance_plan_code, "
+#         "completed_visits, created_at FROM patients WHERE patient_id = %s",
+#         (patient_id,),
+#     )
+#     if row is None:
+#         return error(404, "NOT_FOUND", "Patient {} not found".format(patient_id))
 
-    url = "{}/api/appointments?patient_id={}".format(
-        config.APPOINTMENT_SERVICE_URL, patient_id
-    )
-    resp, svc_err = call_service("GET", url)
-    if svc_err:
-        return svc_err
-    if not resp.ok:
-        return error(503, "SERVICE_UNAVAILABLE",
-                     "Appointment service returned an unexpected error")
+#     url = "{}/api/appointments?patient_id={}".format(
+#         config.APPOINTMENT_SERVICE_URL, patient_id
+#     )
+#     resp, svc_err = call_service("GET", url)
+#     if svc_err:
+#         return svc_err
+#     if not resp.ok:
+#         return error(503, "SERVICE_UNAVAILABLE",
+#                      "Appointment service returned an unexpected error")
 
-    profile = patient_json(row)
-    profile["appointments"] = resp.json()
-    return jsonify(profile)
+#     profile = patient_json(row)
+#     profile["appointments"] = resp.json()
+#     return jsonify(profile)
 
 
 # ---------------------------------------------------------------- global error handlers
