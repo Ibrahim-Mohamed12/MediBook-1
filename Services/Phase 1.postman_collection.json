@@ -823,5 +823,55 @@
         }
       ]
     }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "BaseURL",
+      "value": ""
+    },
+    {
+      "key": "Doctor Port",
+      "value": ""
+    },
+    {
+      "key": "Patient Port",
+      "value": ""
+    },
+    {
+      "key": "Billing Port",
+      "value": ""
+    },
+    {
+      "key": "Notification Port",
+      "value": ""
+    },
+    {
+      "key": "Appointment Port",
+      "value": ""
+    }
   ]
 }
