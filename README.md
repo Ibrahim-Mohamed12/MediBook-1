@@ -12,6 +12,57 @@ GitHub Link : https://github.com/Ibrahim-Mohamed12/MediBook-1
 4) Ahmed Hussein   20230016  Appointment & Notifications Service
 5) Mohamed Walid   20230585  Billing Service
 
+## Run the Backend Services (`Services/`)
+
+The backend is five Flask microservices that share one MySQL 8 database (`clinic_system`).
+
+| Service | Folder | Port |
+|---|---|---|
+| Appointment | `Services/Appointment Service` | 5001 |
+| Doctor & Schedule | `Services/Doctor & Schedule Service` | 5002 |
+| Billing | `Services/Billing Service` | 5003 |
+| Patient | `Services/Patient Service` | 5004 |
+| Notification | `Services/Notification Service` | 5005 |
+
+### 1. Prerequisites
+
+- Python 3.10+ and `pip`
+- MySQL 8 running on `127.0.0.1:3306`
+
+### 2. Set up the database
+
+```bash
+mysql -u root -p < database/schema.sql
+mysql -u root -p clinic_system < database/sample_data.sql
+```
+
+Then create the user the services connect with:
+
+```sql
+CREATE USER 'clinic_user'@'localhost' IDENTIFIED BY 'User2005';
+GRANT ALL PRIVILEGES ON clinic_system.* TO 'clinic_user'@'localhost';
+FLUSH PRIVILEGES;
+```
+
+To use other credentials, set the environment variables `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD` and `DB_NAME` before starting a service.
+
+### 3. Install dependencies and start each service
+
+Open one terminal per service. From the repository root:
+
+```bash
+cd "Services/Doctor & Schedule Service"
+pip install -r requirements.txt
+python app.py
+```
+
+Repeat the same three steps for `Billing Service`, `Patient Service`, `Appointment Service` and `Notification Service`.
+
+Start order: Doctor & Schedule, Billing, Patient, Appointment, then Notification. Appointment, Patient and Notification call the other services over HTTP (defaults are `http://127.0.0.1:<port>`; override with `BILLING_SERVICE_URL`, `NOTIFICATION_SERVICE_URL`, `PATIENT_SERVICE_URL`, `DOCTOR_SERVICE_URL`, `APPOINTMENT_SERVICE_URL`).
+
+### 4. Check that they are running
+
+Each service prints `Running on http://127.0.0.1:<port>` in its terminal when it starts. Once all five are up, start the JSP frontend (see below).
 
 ## Run the JSP Frontend (`webapp/`)
 
