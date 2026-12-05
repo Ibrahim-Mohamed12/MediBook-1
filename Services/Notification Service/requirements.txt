@@ -1,4 +1,4 @@
-flask
-mysql-connector-python
-requests
-werkzeug
+Flask>=3.0
+mysql-connector-python>=8.3
+requests>=2.31
+Werkzeug>=3.0

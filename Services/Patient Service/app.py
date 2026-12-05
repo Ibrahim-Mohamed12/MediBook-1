@@ -27,12 +27,10 @@ def patient_json(row):
     }
 
 
+
+# Make an HTTP request to another service, returning either the response or an error.
+
 def call_service(method, url, **kwargs):
-    """
-    Thin wrapper around requests so every inter-service call uses timeout=3
-    and raises a consistent exception when the service is down.
-    Returns (response_or_None, error_response_or_None).
-    """
     try:
         resp = requests.request(method, url, timeout=3, **kwargs)
         return resp, None
@@ -40,12 +38,9 @@ def call_service(method, url, **kwargs):
         return None, error(503, "SERVICE_UNAVAILABLE",
                            "A dependent service is unavailable")
 
+# Validate registration fields per the brief.
 
 def validate_registration(data):
-    """
-    Validate registration fields per the brief.
-    Returns an error message string, or None if everything is fine.
-    """
     name     = (data.get("name")     or "").strip()
     email    = (data.get("email")    or "").strip()
     phone    = (data.get("phone")    or "").strip()
@@ -165,7 +160,6 @@ def get_patient(patient_id):
 
 @app.route("/api/patients/<int:patient_id>/visits", methods=["PUT"])
 def increment_visits(patient_id):
-    """Called by the Appointment Service when a visit is completed."""
     changed = execute(
         "UPDATE patients SET completed_visits = completed_visits + 1 "
         "WHERE patient_id = %s",

@@ -6,14 +6,12 @@ from db import close_db, execute, query_all, query_one
 app = Flask(__name__)
 app.teardown_appcontext(close_db)
 
-# One error format for the whole service (ground rule 3)
 def error_response(status, code, message):
     return jsonify({"error": {"code": code, "message": message}}), status
 
 
 @app.errorhandler(HTTPException)
 def handle_http_error(e):
-    # unknown URL / wrong method -> JSON, never Flask's HTML page
     if e.code == 404:
         return error_response(404, "NOT_FOUND", "Resource not found")
     if e.code == 405:
