@@ -1,36 +1,17 @@
 # MediBook-1
 
+# GitHub
+
 GitHub Link : https://github.com/Ibrahim-Mohamed12/MediBook-1
 
+# Team Members
 
-## Run Billing locally
+1) Ezzeldin Omar   20230233  Pateint Service + Database + db.py Helper file
+2) Ibrahim Mohamed 20230003  Doctor & Schedule Service + Database + db.py Helper file
+3) Ziad Sabry      20230155  JSP Pages
+4) Ahmed Hussein   20230016  Appointment & Notifications Service
+5) Mohamed Walid   20230585  Billing Service
 
-On a fresh MySQL database, run the shared schema and seed scripts from the repository root using a MySQL administrator account.
-
-```bash
-mysql -u root -p < database/schema.sql
-mysql -u root -p clinic_system < database/sample_data.sql
-```
-
-Install the service dependencies in your Python environment and start Billing. Enter the local `clinic_user` password when prompted.
-
-```bash
-python3 -m pip install -r 'Services/Billing Service/requirements.txt'
-read -rsp 'MySQL password for clinic_user: ' DB_PASSWORD
-export DB_PASSWORD
-python3 -B 'Services/Billing Service/app.py'
-```
-
-Billing listens on port 5003. The default database connection is `clinic_user@127.0.0.1:3306/clinic_system`. Set `DB_USER`, `DB_HOST`, `DB_PORT`, or `DB_NAME` to override those settings.
-
-```bash
-curl -i http://localhost:5003/health
-curl -i http://localhost:5003/api/billing/plans
-curl -i http://localhost:5003/api/billing/plans/GOLD
-curl -i http://localhost:5003/api/billing/plans/UNKNOWN
-```
-
-The seed data provides `BASIC`, `GOLD`, and `STAFF`. Looking up an unknown plan returns HTTP 404 with `error.code` set to `NOT_FOUND`.
 
 ## Run the JSP Frontend (`webapp/`)
 
