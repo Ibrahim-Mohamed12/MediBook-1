@@ -64,6 +64,36 @@ Start order: Doctor & Schedule, Billing, Patient, Appointment, then Notification
 
 Each service prints `Running on http://127.0.0.1:<port>` in its terminal when it starts. Once all five are up, start the JSP frontend (see below).
 
+### Phase 2 Billing
+
+For a Billing demo, start MySQL plus Doctor & Schedule, Patient, and Billing.
+Import [the Billing collection](Postman/Phase%202%20Billing.postman_collection.json)
+and set `patient_id` to a registered test patient. Run the quote and invoice
+requests in order. Use a fresh `appointment_id` when repeating the sequence.
+
+| Request | What it does |
+|---|---|
+| `POST /api/billing/quote` | Takes `patient_id` and `doctor_id`, then returns the price breakdown without saving an invoice. |
+| `POST /api/billing/invoices` | Also takes `appointment_id`, calculates the price, and saves one invoice for the appointment. |
+| `GET /api/billing/invoices/{appointment_id}` | Returns the saved invoice by appointment ID. |
+| `PUT /api/billing/invoices/{appointment_id}/cancel` | Changes an issued invoice to cancelled. |
+
+Billing reads the consultation fee from Doctor & Schedule and the plan and
+visit count from Patient. Team 1 applies a 10% discount from the fourth
+completed visit, then applies insurance to the reduced fee up to the plan's
+cap. Billing adds the 21 EGP booking fee last. All amounts are calculated with
+`Decimal` and rounded to cents before being returned as JSON numbers.
+
+For example, a GOLD patient with four completed visits and a 600 EGP
+consultation gets a 60 EGP discount. Insurance covers 80% of the remaining
+540 EGP, which is 432 EGP. The patient pays 540 − 432 + 21 = **129 EGP**.
+
+The invoice stores those amounts so its price stays the same if the doctor's
+fee or the patient's visit count changes later. The database's unique
+`appointment_id` prevents double billing. Invalid inputs return 400, missing
+records return 404, duplicate invoices or invalid status changes return 409,
+and unavailable dependencies return 503.
+
 ## Run the JSP Frontend (`webapp/`)
 
 The frontend is a Java JSP / Jakarta Servlet web application (`webapp/`) packaged as a WAR file and deployed on **Apache Tomcat 10.x** (port `8080`).
