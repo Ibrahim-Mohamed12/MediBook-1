@@ -51,17 +51,18 @@
         </c:when>
         <c:otherwise>
             <p class="subtitle">
-                Showing <strong><c:out value="${totalSlots}" /></strong> available slot(s) grouped by date.
+                Showing <strong><c:out value="${totalSlots}" /></strong> available slot(s) grouped by date. Select a time slot to review the price and book.
             </p>
             <c:forEach var="entry" items="${slotsByDate}">
                 <section class="date-group">
                     <h2 class="date-heading"><c:out value="${entry.key}" /></h2>
                     <div class="slot-list">
                         <c:forEach var="slot" items="${entry.value}">
-                            <div class="slot-pill">
+                            <a class="slot-pill"
+                               href="${pageContext.request.contextPath}/quote?doctor_id=${doctor.doctorId}&amp;slot_id=${slot.slotId}">
                                 <span><c:out value="${slot.startTime}" /></span>
-                                <span class="slot-status"><c:out value="${slot.status}" /></span>
-                            </div>
+                                <span class="slot-status">Book &rarr;</span>
+                            </a>
                         </c:forEach>
                     </div>
                 </section>
