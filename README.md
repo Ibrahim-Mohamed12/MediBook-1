@@ -6,8 +6,8 @@ GitHub Link : https://github.com/Ibrahim-Mohamed12/MediBook-1
 
 # Team Members
 
-1) Ezzeldin Omar   20230233  Pateint Service + Database + db.py Helper file
-2) Ibrahim Mohamed 20230003  Doctor & Schedule Service + Database + db.py Helper file
+1) Ezzeldin Omar   20230233  Pateint Service + Database + db.py Helper file + PostMan Collection
+2) Ibrahim Mohamed 20230003  Doctor & Schedule Service + Database + db.py Helper file + PostMan Collection
 3) Ziad Sabry      20230155  JSP Pages
 4) Ahmed Hussein   20230016  Appointment & Notifications Service
 5) Mohamed Walid   20230585  Billing Service
