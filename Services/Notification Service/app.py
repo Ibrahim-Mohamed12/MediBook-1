@@ -167,4 +167,5 @@ def list_notifications():
 
 
 if __name__ == "__main__":
-    app.run(port=config.PORT, debug=True, threaded=True)
+    app.run(host="0.0.0.0", port=config.SERVICE_PORT, debug=config.DEBUG)
+

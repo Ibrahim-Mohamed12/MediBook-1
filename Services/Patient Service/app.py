@@ -176,12 +176,12 @@ def increment_visits(patient_id):
 
 # ---------------------------------------------------------------- patient appointments
 
+
+#Returns the patient profile + their appointment list by callingthe Appointment Service.
+   
 @app.route("/api/patients/<int:patient_id>/appointments", methods=["GET"])
 def get_patient_appointments(patient_id):
-    """
-    Returns the patient profile + their appointment list by calling
-    the Appointment Service.
-    """
+    
     row = query_one(
         "SELECT patient_id, name, email, phone, insurance_plan_code, "
         "completed_visits, created_at FROM patients WHERE patient_id = %s",

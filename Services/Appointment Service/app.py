@@ -439,6 +439,5 @@ def reschedule(appointment_id):
 
 
 if __name__ == "__main__":
-    # Notification calls this service back during /book, so the server MUST be
-    # threaded (it is by default). Do not run it with threaded=False.
-    app.run(port=config.PORT, debug=True, threaded=True)
+    app.run(host="0.0.0.0", port=config.SERVICE_PORT, debug=config.DEBUG)
+    

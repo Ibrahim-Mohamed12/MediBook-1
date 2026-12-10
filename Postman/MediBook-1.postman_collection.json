@@ -1,0 +1,2049 @@
+{
+  "info": {
+    "_postman_id": "c13d74da-8883-4cfb-85eb-ffe0e05b0086",
+    "name": "MediBook-1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56557114"
+  },
+  "item": [
+    {
+      "name": "Doctor & Schedule",
+      "item": [
+        {
+          "name": "List of doctors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Doctor Port}}/api/doctors",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Doctor Port}}",
+              "path": [
+                "api",
+                "doctors"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "List of doctors With Specailty",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Doctor Port}}/api/doctors?specialty=ENT ",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Doctor Port}}",
+                  "path": [
+                    "api",
+                    "doctors"
+                  ],
+                  "query": [
+                    {
+                      "key": "specialty",
+                      "value": "ENT "
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "One doctor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Doctor Port}}/api/doctors/1",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Doctor Port}}",
+              "path": [
+                "api",
+                "doctors",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "One doctor Error Case",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Doctor Port}}/api/doctors/6",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Doctor Port}}",
+                  "path": [
+                    "api",
+                    "doctors",
+                    "6"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Doctor Port}}/health",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Doctor Port}}",
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Available slots only",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Doctor Port}}/api/doctors/1/slots",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Doctor Port}}",
+              "path": [
+                "api",
+                "doctors",
+                "1",
+                "slots"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Available slots only Error Case",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Doctor Port}}/api/doctors/6/slots?date=2026-12-27",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Doctor Port}}",
+                  "path": [
+                    "api",
+                    "doctors",
+                    "6",
+                    "slots"
+                  ],
+                  "query": [
+                    {
+                      "key": "date",
+                      "value": "2026-12-27"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "Available slots only With Date",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Doctor Port}}/api/doctors/1/slots?date=2026-12-27",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Doctor Port}}",
+                  "path": [
+                    "api",
+                    "doctors",
+                    "1",
+                    "slots"
+                  ],
+                  "query": [
+                    {
+                      "key": "date",
+                      "value": "2026-12-27"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "One slot with its status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Doctor Port}}/api/slots/1",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Doctor Port}}",
+              "path": [
+                "api",
+                "slots",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "One slot with its status",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Doctor Port}}/api/slots/200",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Doctor Port}}",
+                  "path": [
+                    "api",
+                    "slots",
+                    "200"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Book Slot",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Doctor Port}}/api/slots/1/reserve",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Doctor Port}}",
+              "path": [
+                "api",
+                "slots",
+                "1",
+                "reserve"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Book Slot {Already Booked Case}",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Doctor Port}}/api/slots/1/reserve",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Doctor Port}}",
+                  "path": [
+                    "api",
+                    "slots",
+                    "1",
+                    "reserve"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "Book Slot {Slot Not Found}",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Doctor Port}}/api/slots/200/reserve",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Doctor Port}}",
+                  "path": [
+                    "api",
+                    "slots",
+                    "200",
+                    "reserve"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Slot Release",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Doctor Port}}/api/slots/1/release",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Doctor Port}}",
+              "path": [
+                "api",
+                "slots",
+                "1",
+                "release"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Slot Release {Already Released}",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Doctor Port}}/api/slots/1/release",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Doctor Port}}",
+                  "path": [
+                    "api",
+                    "slots",
+                    "1",
+                    "release"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "Slot Release {Slot Not Found}",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Doctor Port}}/api/slots/200/release",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Doctor Port}}",
+                  "path": [
+                    "api",
+                    "slots",
+                    "200",
+                    "release"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Patient",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"Ezz\",\r\n    \"email\":\"Ezz@gmail.com\",\r\n    \"phone\":\"01118529634\",\r\n    \"password\":\"123456\",\r\n    \"insurance_plan_code\":\"Gold\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}:{{Patient Port}}/api/patients/register",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Patient Port}}",
+              "path": [
+                "api",
+                "patients",
+                "register"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Register {Missing Field}",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\":\"Ezz@gmail.com\",\r\n    \"phone\":\"01118529634\",\r\n    \"password\":\"123456\",\r\n    \"insurance_plan_code\":\"Gold\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseURL}}:{{Patient Port}}/api/patients/register",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Patient Port}}",
+                  "path": [
+                    "api",
+                    "patients",
+                    "register"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "Register {Email Already Exist}",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\":\"Ezz\",\r\n    \"email\":\"Ezz@gmail.com\",\r\n    \"phone\":\"01118529634\",\r\n    \"password\":\"123456\",\r\n    \"insurance_plan_code\":\"Gold\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseURL}}:{{Patient Port}}/api/patients/register",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Patient Port}}",
+                  "path": [
+                    "api",
+                    "patients",
+                    "register"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "Register {Used Service Down}",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\":\"Ezz\",\r\n    \"email\":\"Ezz@gmail.com\",\r\n    \"phone\":\"01118529634\",\r\n    \"password\":\"123456\",\r\n    \"insurance_plan_code\":\"Gold\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseURL}}:{{Patient Port}}/api/patients/register",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Patient Port}}",
+                  "path": [
+                    "api",
+                    "patients",
+                    "register"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"Ezz@gmail.com\",\r\n    \"password\":\"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}:{{Patient Port}}/api/patients/login",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Patient Port}}",
+              "path": [
+                "api",
+                "patients",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Login {Missing Field}",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseURL}}:{{Patient Port}}/api/patients/login",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Patient Port}}",
+                  "path": [
+                    "api",
+                    "patients",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "Login {Invalid Credentials}",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\":\"Ezz@gmail.com\",\r\n    \"password\":\"1234567\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseURL}}:{{Patient Port}}/api/patients/login",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Patient Port}}",
+                  "path": [
+                    "api",
+                    "patients",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Patient Port}}/api/patients/1",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Patient Port}}",
+              "path": [
+                "api",
+                "patients",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Profile {Not Found}",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Patient Port}}/api/patients/50000",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Patient Port}}",
+                  "path": [
+                    "api",
+                    "patients",
+                    "50000"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Visits",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Patient Port}}/api/patients/1/visits",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Patient Port}}",
+              "path": [
+                "api",
+                "patients",
+                "1",
+                "visits"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Visits",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Patient Port}}/api/patients/50000/visits",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Patient Port}}",
+                  "path": [
+                    "api",
+                    "patients",
+                    "50000",
+                    "visits"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Patient Port}}/health",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Patient Port}}",
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patient appointments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Patient Port}}/api/patients/1/appointments",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Patient Port}}",
+              "path": [
+                "api",
+                "patients",
+                "1",
+                "appointments"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Patient (Not Found)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Patient Port}}/api/patients/7/appointments",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Patient Port}}",
+                  "path": [
+                    "api",
+                    "patients",
+                    "7",
+                    "appointments"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"NOT_FOUND\",\r\n        \"message\": \"Patient 7 not found\"\r\n    }\r\n}"
+            },
+            {
+              "name": "Appointment Service is not Up",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Patient Port}}/api/patients/1/appointments",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Patient Port}}",
+                  "path": [
+                    "api",
+                    "patients",
+                    "1",
+                    "appointments"
+                  ]
+                }
+              },
+              "status": "Service Unavailable",
+              "code": 503,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"SERVICE_UNAVAILABLE\",\r\n        \"message\": \"A dependent service is unavailable\"\r\n    }\r\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Billing",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Billing Port}}/health",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Billing Port}}",
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "One insurance plan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Billing Port}}/api/billing/plans/Gold",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Billing Port}}",
+              "path": [
+                "api",
+                "billing",
+                "plans",
+                "Gold"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "One insurance plan {Not Found}",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Billing Port}}/api/billing/plans/MediBook-1",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Billing Port}}",
+                  "path": [
+                    "api",
+                    "billing",
+                    "plans",
+                    "MediBook-1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Quote",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"patient_id\" : 1,\r\n    \"doctor_id\" : 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}:{{Billing Port}}/api/billing/quote",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Billing Port}}",
+              "path": [
+                "api",
+                "billing",
+                "quote"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Quote (Missing Field)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"patient_id\" : 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseURL}}:{{Billing Port}}/api/billing/quote",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Billing Port}}",
+                  "path": [
+                    "api",
+                    "billing",
+                    "quote"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"VALIDATION_ERROR\",\r\n        \"message\": \"doctor_id must be a positive integer\"\r\n    }\r\n}"
+            },
+            {
+              "name": "Quote (Not Found)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"patient_id\" : 100,\r\n    \"doctor_id\" : 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseURL}}:{{Billing Port}}/api/billing/quote",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Billing Port}}",
+                  "path": [
+                    "api",
+                    "billing",
+                    "quote"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"NOT_FOUND\",\r\n        \"message\": \"Patient 100 not found\"\r\n    }\r\n}"
+            },
+            {
+              "name": "Quote (Service Unavailable)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"patient_id\" : 1,\r\n    \"doctor_id\" : 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseURL}}:{{Billing Port}}/api/billing/quote",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Billing Port}}",
+                  "path": [
+                    "api",
+                    "billing",
+                    "quote"
+                  ]
+                }
+              },
+              "status": "Service Unavailable",
+              "code": 503,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"SERVICE_UNAVAILABLE\",\r\n        \"message\": \"Doctor service is unavailable\"\r\n    }\r\n}"
+            }
+          ]
+        },
+        {
+          "name": "Invoices",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"appointment_id\" : 1,\r\n    \"patient_id\" : 1,\r\n    \"doctor_id\" : 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}:{{Billing Port}}/api/billing/invoices",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Billing Port}}",
+              "path": [
+                "api",
+                "billing",
+                "invoices"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Invoices (Conflict)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"appointment_id\" : 1,\r\n    \"patient_id\" : 1,\r\n    \"doctor_id\" : 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseURL}}:{{Billing Port}}/api/billing/invoices",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Billing Port}}",
+                  "path": [
+                    "api",
+                    "billing",
+                    "invoices"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"INVOICE_EXISTS\",\r\n        \"message\": \"Appointment 1 already has an invoice\"\r\n    }\r\n}"
+            },
+            {
+              "name": "Invoices (Missing Field)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"appointment_id\" : 1,\r\n    \"doctor_id\" : 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseURL}}:{{Billing Port}}/api/billing/invoices",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Billing Port}}",
+                  "path": [
+                    "api",
+                    "billing",
+                    "invoices"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"VALIDATION_ERROR\",\r\n        \"message\": \"patient_id must be a positive integer\"\r\n    }\r\n}"
+            },
+            {
+              "name": "Invoices (Not Found)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"appointment_id\" : 10000,\r\n    \"patient_id\" : 1000,\r\n    \"doctor_id\" : 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseURL}}:{{Billing Port}}/api/billing/invoices",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Billing Port}}",
+                  "path": [
+                    "api",
+                    "billing",
+                    "invoices"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"NOT_FOUND\",\r\n        \"message\": \"Patient 1000 not found\"\r\n    }\r\n}"
+            },
+            {
+              "name": "Invoices (Service Down)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"appointment_id\" : 10,\r\n    \"patient_id\" : 1,\r\n    \"doctor_id\" : 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseURL}}:{{Billing Port}}/api/billing/invoices",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Billing Port}}",
+                  "path": [
+                    "api",
+                    "billing",
+                    "invoices"
+                  ]
+                }
+              },
+              "status": "Service Unavailable",
+              "code": 503,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"SERVICE_UNAVAILABLE\",\r\n        \"message\": \"Doctor service is unavailable\"\r\n    }\r\n}"
+            }
+          ]
+        },
+        {
+          "name": "Invoice",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Billing Port}}/api/billing/invoices/1",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Billing Port}}",
+              "path": [
+                "api",
+                "billing",
+                "invoices",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Invoice (Not Found)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Billing Port}}/api/billing/invoices/100",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Billing Port}}",
+                  "path": [
+                    "api",
+                    "billing",
+                    "invoices",
+                    "100"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"NOT_FOUND\",\r\n        \"message\": \"No invoice for appointment 100\"\r\n    }\r\n}"
+            }
+          ]
+        },
+        {
+          "name": "Invoices cancel",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Billing Port}}/api/billing/invoices/1/cancel",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Billing Port}}",
+              "path": [
+                "api",
+                "billing",
+                "invoices",
+                "1",
+                "cancel"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Invoices cancel (Not Found)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Billing Port}}/api/billing/invoices/5555/cancel",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Billing Port}}",
+                  "path": [
+                    "api",
+                    "billing",
+                    "invoices",
+                    "5555",
+                    "cancel"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"NOT_FOUND\",\r\n        \"message\": \"No invoice for appointment 5555\"\r\n    }\r\n}"
+            },
+            {
+              "name": "Invoices cancel (Conflict)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Billing Port}}/api/billing/invoices/1/cancel",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Billing Port}}",
+                  "path": [
+                    "api",
+                    "billing",
+                    "invoices",
+                    "1",
+                    "cancel"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"INVALID_STATUS\",\r\n        \"message\": \"Invoice for appointment 1 is already cancelled\"\r\n    }\r\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Notification",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Notification Port}}/health",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Notification Port}}",
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Notifications Patient",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Notification Port}}/api/notifications?patient_id=1",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Notification Port}}",
+              "path": [
+                "api",
+                "notifications"
+              ],
+              "query": [
+                {
+                  "key": "patient_id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Notifications Patient (Not Found)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Notification Port}}/api/notifications",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Notification Port}}",
+                  "path": [
+                    "api",
+                    "notifications"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"VALIDATION_ERROR\",\r\n        \"message\": \"patient_id is required and must be a positive integer\"\r\n    }\r\n}"
+            }
+          ]
+        },
+        {
+          "name": "Notifications Send",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"appointment_id\" : 2,\r\n    \"type\" : \"CONFIRMED\"\r\n\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}:{{Notification Port}}/api/notifications/send",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Notification Port}}",
+              "path": [
+                "api",
+                "notifications",
+                "send"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Notifications Send (Missing Field)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"appointment_id\" : 2\r\n\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseURL}}:{{Notification Port}}/api/notifications/send",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Notification Port}}",
+                  "path": [
+                    "api",
+                    "notifications",
+                    "send"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"VALIDATION_ERROR\",\r\n        \"message\": \"type must be one of CONFIRMED, CANCELLED, COMPLETED, RESCHEDULED\"\r\n    }\r\n}"
+            },
+            {
+              "name": "Notifications Send (Not Found)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"appointment_id\" : 2000,\r\n    \"type\" : \"CONFIRMED\"\r\n\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseURL}}:{{Notification Port}}/api/notifications/send",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Notification Port}}",
+                  "path": [
+                    "api",
+                    "notifications",
+                    "send"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"NOT_FOUND\",\r\n        \"message\": \"Appointment not found\"\r\n    }\r\n}"
+            },
+            {
+              "name": "Notifications Send ( Service Down)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"appointment_id\" : 2,\r\n    \"type\" : \"CONFIRMED\"\r\n\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseURL}}:{{Notification Port}}/api/notifications/send",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Notification Port}}",
+                  "path": [
+                    "api",
+                    "notifications",
+                    "send"
+                  ]
+                }
+              },
+              "status": "Service Unavailable",
+              "code": 503,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"SERVICE_UNAVAILABLE\",\r\n        \"message\": \"Appointment service is unavailable\"\r\n    }\r\n}"
+            }
+          ]
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Appointment",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Appointment Port}}/health",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Appointment Port}}",
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Book",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"patient_id\" : 1,\r\n    \"doctor_id\" : 1,\r\n    \"slot_id\" : 1,\r\n    \"reason\" : \"Very Sick\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}:{{Appointment Port}}/api/appointments/book",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Appointment Port}}",
+              "path": [
+                "api",
+                "appointments",
+                "book"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Book (Missing Fields)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"patient_id\" : 1,\r\n    \"slot_id\" : 1,\r\n    \"reason\" : \"Very Sick\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseURL}}:{{Appointment Port}}/api/appointments/book",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Appointment Port}}",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "book"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"VALIDATION_ERROR\",\r\n        \"message\": \"doctor_id must be a positive integer\"\r\n    }\r\n}"
+            },
+            {
+              "name": "Book (Not Found)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"patient_id\" : 1000,\r\n    \"doctor_id\" : 1,\r\n    \"slot_id\" : 1,\r\n    \"reason\" : \"Very Sick\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseURL}}:{{Appointment Port}}/api/appointments/book",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Appointment Port}}",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "book"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"NOT_FOUND\",\r\n        \"message\": \"Patient 1000 not found\"\r\n    }\r\n}"
+            },
+            {
+              "name": "Book (Conflict)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"patient_id\" : 1,\r\n    \"doctor_id\" : 1,\r\n    \"slot_id\" : 1,\r\n    \"reason\" : \"Very Sick\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseURL}}:{{Appointment Port}}/api/appointments/book",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Appointment Port}}",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "book"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"SLOT_NOT_AVAILABLE\",\r\n        \"message\": \"Slot 1 is already booked\"\r\n    }\r\n}"
+            },
+            {
+              "name": "Book (Service down)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"patient_id\" : 1,\r\n    \"doctor_id\" : 1,\r\n    \"slot_id\" : 1,\r\n    \"reason\" : \"Very Sick\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseURL}}:{{Appointment Port}}/api/appointments/book",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Appointment Port}}",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "book"
+                  ]
+                }
+              },
+              "status": "Service Unavailable",
+              "code": 503,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"SERVICE_UNAVAILABLE\",\r\n        \"message\": \"Doctor & Schedule service is unavailable\"\r\n    }\r\n}"
+            }
+          ]
+        },
+        {
+          "name": "Appointments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Appointment Port}}/api/appointments/1",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Appointment Port}}",
+              "path": [
+                "api",
+                "appointments",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Appointments (Not Found)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Appointment Port}}/api/appointments/1000",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Appointment Port}}",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1000"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"NOT_FOUND\",\r\n        \"message\": \"Appointment 1000 not found\"\r\n    }\r\n}"
+            }
+          ]
+        },
+        {
+          "name": "Appointments Patient",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Appointment Port}}/api/appointments?patient_id=1",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Appointment Port}}",
+              "path": [
+                "api",
+                "appointments"
+              ],
+              "query": [
+                {
+                  "key": "patient_id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Appointments Patient (Missing Field)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Appointment Port}}/api/appointments",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Appointment Port}}",
+                  "path": [
+                    "api",
+                    "appointments"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"VALIDATION_ERROR\",\r\n        \"message\": \"patient_id is required (or doctor_id and date for the doctor dashboard)\"\r\n    }\r\n}"
+            }
+          ]
+        },
+        {
+          "name": "Appointments Cancel",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Appointment Port}}/api/appointments/1/cancel",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Appointment Port}}",
+              "path": [
+                "api",
+                "appointments",
+                "1",
+                "cancel"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Appointments Cancel (Not Found)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Appointment Port}}/api/appointments/1000/cancel",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Appointment Port}}",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1000",
+                    "cancel"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"NOT_FOUND\",\r\n        \"message\": \"Appointment 1000 not found\"\r\n    }\r\n}"
+            },
+            {
+              "name": "Appointments Cancel (Conflict)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Appointment Port}}/api/appointments/1/cancel",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Appointment Port}}",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1",
+                    "cancel"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"INVALID_STATUS\",\r\n        \"message\": \"Appointment 1 is CANCELLED; only CONFIRMED appointments can be cancelled\"\r\n    }\r\n}"
+            }
+          ]
+        },
+        {
+          "name": "Appointments Complete",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{BaseURL}}:{{Appointment Port}}/api/appointments/2/complete",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Appointment Port}}",
+              "path": [
+                "api",
+                "appointments",
+                "2",
+                "complete"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Appointments Complete (Conflict 1)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Appointment Port}}/api/appointments/1/complete",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Appointment Port}}",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1",
+                    "complete"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"INVALID_STATUS\",\r\n        \"message\": \"Appointment 1 is CANCELLED; only CONFIRMED appointments can be completed\"\r\n    }\r\n}"
+            },
+            {
+              "name": "Appointments Complete (Conflict 2)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Appointment Port}}/api/appointments/2/complete",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Appointment Port}}",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "2",
+                    "complete"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"INVALID_STATUS\",\r\n        \"message\": \"Appointment 2 is COMPLETED; only CONFIRMED appointments can be completed\"\r\n    }\r\n}"
+            },
+            {
+              "name": "Appointments Complete (Not Found)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{BaseURL}}:{{Appointment Port}}/api/appointments/2000/complete",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Appointment Port}}",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "2000",
+                    "complete"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": {\r\n        \"code\": \"NOT_FOUND\",\r\n        \"message\": \"Appointment 2000 not found\"\r\n    }\r\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "BaseURL",
+      "value": ""
+    },
+    {
+      "key": "Doctor Port",
+      "value": ""
+    },
+    {
+      "key": "Patient Port",
+      "value": ""
+    },
+    {
+      "key": "Billing Port",
+      "value": ""
+    },
+    {
+      "key": "Notification Port",
+      "value": ""
+    },
+    {
+      "key": "Appointment Port",
+      "value": ""
+    }
+  ]
+}

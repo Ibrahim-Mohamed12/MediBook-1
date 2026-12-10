@@ -5,7 +5,7 @@ TEAM_NUMBER = 1
 CLINIC_NAME = "MediBook-{}".format(TEAM_NUMBER)
 
 # ===== Service =====
-SERVICE_NAME = "appointment"
+SERVICE_NAME = "Appointment"
 SERVICE_PORT = 5001
 DEBUG = True
 
