@@ -98,7 +98,8 @@
         </c:if>
 
         <div class="actions-row">
-            <a class="btn btn-primary" href="${pageContext.request.contextPath}/doctors">Back to Doctors</a>
+            <a class="btn btn-primary" href="${pageContext.request.contextPath}/my-appointments">View My Appointments</a>
+            <a class="btn btn-secondary" href="${pageContext.request.contextPath}/doctors">Back to Doctors</a>
         </div>
     </div>
 </main>

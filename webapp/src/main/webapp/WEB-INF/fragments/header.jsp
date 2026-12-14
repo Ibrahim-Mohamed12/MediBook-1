@@ -8,6 +8,8 @@
         <c:choose>
             <c:when test="${not empty sessionScope.patient_id}">
                 <a href="${pageContext.request.contextPath}/doctors">Doctors</a>
+                <a href="${pageContext.request.contextPath}/my-appointments">My Appointments</a>
+                <a href="${pageContext.request.contextPath}/doctor-dashboard">Doctor Dashboard</a>
                 <span class="nav-user">
                     Signed in as <strong><c:out value="${sessionScope.patient_name}" /></strong>
                 </span>
