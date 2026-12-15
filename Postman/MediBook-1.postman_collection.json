@@ -1992,6 +1992,79 @@
               "body": "{\r\n    \"error\": {\r\n        \"code\": \"NOT_FOUND\",\r\n        \"message\": \"Appointment 2000 not found\"\r\n    }\r\n}"
             }
           ]
+        },
+        {
+          "name": "Reschedule",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"new_slot_id\" : 4\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}:{{Appointment Port}}/api/appointments/3/reschedule",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "port": "{{Appointment Port}}",
+              "path": [
+                "api",
+                "appointments",
+                "3",
+                "reschedule"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Reschedule (Not Found)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"new_slot_id\" : 4\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseURL}}:{{Appointment Port}}/api/appointments/10/reschedule",
+                  "host": [
+                    "{{BaseURL}}"
+                  ],
+                  "port": "{{Appointment Port}}",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "10",
+                    "reschedule"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": {\n        \"code\": \"NOT_FOUND\",\n        \"message\": \"Appointment 10 not found\"\n    }\n}"
+            }
+          ]
         }
       ]
     }
